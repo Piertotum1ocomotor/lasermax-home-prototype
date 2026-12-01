@@ -1,16 +1,39 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><meta name="description" content="Найдите студию LaserMax в своём городе, проверьте адрес, цены лазерной эпиляции и контакты.">
-<title>LaserMax — студии лазерной эпиляции</title><link rel="stylesheet" href="./assets/guide.css"></head><body>
-<a class="skip" href="#main">Перейти к содержанию</a><header class="mast"><div class="wrap mast-inner"><a class="brand" href="./" aria-label="LaserMax, главная"><span aria-hidden="true">LM</span>LaserMax</a><nav aria-label="Навигация"><a href="#studios">Города</a><a href="#prices">Цены</a></nav><a href="#studios" class="pill small">Выбрать город</a></div></header><main id="main"><section class="hero root-hero">
-    <div class="wrap hero-inner"><div class="hero-copy"><p class="section-note">Сеть LaserMax</p>
-      <h1>Лазерная эпиляция <em>в вашем городе</em></h1>
-      <p>Найдите студию, узнайте стоимость процедуры и посмотрите, как добраться.</p>
-      <div class="actions"><a href="#studios" class="pill">Найти студию</a><a class="quiet" href="#prices">Цены на процедуры</a></div>
-    </div><figure><img src="./assets/network-vologda.webp" alt="Зона ожидания LaserMax в Вологде" fetchpriority="high" width="675" height="900">
-      <figcaption><a href="./regions/vologda/">Интерьер студии в Вологде</a></figcaption></figure></div>
+<title>LaserMax — студии лазерной эпиляции</title><link rel="stylesheet" href="./assets/guide.css?v=484d4d575c"></head><body>
+<a class="skip" href="#main">Перейти к содержанию</a><header class="mast"><div class="wrap mast-inner"><a class="brand" href="./" aria-label="LaserMax, главная">LaserMax</a><nav aria-label="Навигация"><a href="#studios">Студии</a><a href="#prices">Цены</a><a href="#first-visit">Первый визит</a></nav><a href="#studios" class="pill small">Выбрать город</a></div></header><main id="main"><section class="hero root-hero">
+    <picture class="stage-photo"><source media="(max-width: 640px)" srcset="./assets/serenity-hero-mobile.webp"><img src="./assets/serenity-hero.webp" alt="" fetchpriority="high"></picture>
+    <div class="wrap hero-inner"><div class="hero-copy">
+      <h1>Лазерная эпиляция<br><em>в вашем городе</em></h1>
+      <p>Студии LaserMax в восьми городах. Выберите ближайшую, чтобы посмотреть цены и записаться.</p>
+      <a href="#studios" class="pill">Найти свою студию</a>
+    </div></div>
     </section>
-    <section class="city-index section wrap" id="studios"><div class="heading-row"><h2>Наши студии</h2><p>Адрес, местные отзывы и запись на странице каждого филиала.</p></div>
+    <section class="section studio-orbit" aria-labelledby="studio-orbit-title">
+      <h2 id="studio-orbit-title">Студии LaserMax</h2>
+      <p>Адреса, фотографии и отзывы о каждом филиале.</p>
+      <ul><li><a href="./regions/kostroma/"><img src="./assets/studio-kostroma.webp" alt="" loading="lazy">
+        <span>Кострома</span></a></li><li><a href="./regions/vologda/"><img src="./assets/studio-vologda.webp" alt="" loading="lazy">
+        <span>Вологда</span></a></li><li><a href="./regions/petrozavodsk/"><img src="./assets/studio-petrozavodsk.webp" alt="" loading="lazy">
+        <span>Петрозаводск</span></a></li></ul>
+      <a class="pill" href="#studios">Посмотреть все города</a>
+    </section>
+    <section class="first-visit" id="first-visit">
+      <img src="./assets/procedure-ivanovo.webp" alt="" loading="lazy">
+      <div class="visit-panels">
+        <h2>Первый<br> визит</h2>
+        <article><h3>Зона и стоимость</h3><p>Посмотрите цены за один визит. Полный прайс вашей студии есть на странице филиала.</p><a href="#prices">Посмотреть цены</a></article>
+        <article><h3>Подготовка</h3><p>Уточните у специалиста, как подготовиться к процедуре и есть ли ограничения.</p></article>
+        <article><h3>Ощущения</h3><p>Спросите, чего ожидать во время процедуры и как ухаживать за кожей после неё.</p></article>
+        <article><h3>Как добраться</h3><p>На странице каждого филиала есть адрес, время работы и подсказка, где вход.</p><a href="#studios">Выбрать студию</a></article>
+      </div>
+    </section>
+    <section class="price-band" id="prices"><div class="wrap price-band-grid">
+      <div><h2>Цены за визит</h2><p>Три зоны из прайса LaserMax. Полный список процедур есть на странице вашей студии.</p><a class="quiet" href="#studios">Найти цены своего филиала</a></div>
+      <ul class="price-list"><li><span>Подмышки</span><strong>1 330 ₽</strong></li><li><span>Глубокое бикини</span><strong>2 940 ₽</strong></li><li><span>Голени</span><strong>3 680 ₽</strong></li></ul>
+    </div></section>
+    <section class="city-index section wrap" id="studios"><div class="heading-row"><h2>Все города</h2><p>Выберите свой город, чтобы найти адрес, отзывы и контакты студии.</p></div>
       <ul class="city-list"><li class="city-card"><a href="./regions/arhangelsk/">
       <img src="./assets/city-arhangelsk.webp" alt="" loading="lazy" width="180" height="270">
       <span><strong>Архангельск</strong><small>На Воскресенской улице</small></span>
@@ -36,16 +59,8 @@
       <img src="./assets/city-petrozavodsk.webp" alt="" loading="lazy" width="180" height="270">
       <span><strong>Петрозаводск</strong><small>На улице Федосовой</small></span>
     </a></li></ul>
-    </section>
-    <section class="price-band" id="prices"><div class="wrap price-band-grid">
-      <div><h2>Цены за визит</h2><p>Три зоны из прайса LaserMax. Полный список процедур есть на странице вашей студии.</p><a class="quiet" href="#studios">Найти цены своего филиала</a></div>
-      <ul class="price-list"><li><span>Подмышки</span><strong>1 330 ₽</strong></li><li><span>Глубокое бикини</span><strong>2 940 ₽</strong></li><li><span>Голени</span><strong>3 680 ₽</strong></li></ul>
-    </div></section>
-    <section class="section wrap visit-grid" id="first-visit"><figure class="process-photo"><img src="./assets/procedure-ivanovo.webp" alt="Фотография оборудования со страницы LaserMax в Иванове" loading="lazy" width="500" height="621"><figcaption>Фото со страницы студии в Иванове</figcaption></figure>
-      <div><p class="section-note">Первый визит</p><h2>О чём спросить до процедуры</h2><p>Уточните у специалиста, как подготовиться, каких ощущений ожидать и сколько будет стоить выбранная зона. Обсудите ограничения и ожидаемый результат для вашей кожи.</p>
-      <a class="pill" href="#studios">Связаться со студией</a></div>
     </section></main><footer class="footer"><div class="wrap foot-grid">
-    <div><a class="brand" href="./" aria-label="LaserMax, главная"><span aria-hidden="true">LM</span>LaserMax</a><p>Сеть студий лазерной эпиляции.</p></div>
+    <div><a class="brand" href="./" aria-label="LaserMax, главная">LaserMax</a><p>Сеть студий лазерной эпиляции.</p></div>
     <nav aria-label="Ссылки LaserMax"><a href="./#studios">Студии</a><a href="https://epilyaziya.ru/">Действующий сайт LaserMax</a><a href="https://epilyaziya.ru/blog/">Блог</a>
-    <a href="https://epilyaziya.ru/privat-policy/">Политика обработки данных</a><a href="./editorial/">Журнальный дизайн</a></nav>
+    <a href="https://epilyaziya.ru/privat-policy/">Политика обработки данных</a><a href="./editorial/">Концепция «Плакат»</a></nav>
     <p class="fine">Имеются противопоказания. Необходима консультация специалиста.</p></div></footer></body></html>
