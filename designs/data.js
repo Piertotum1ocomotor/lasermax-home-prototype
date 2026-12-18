@@ -622,7 +622,7 @@ window.CITIES = [
   "team": [
    {
     "name": "Анна",
-    "exp": "1,6 года",
+    "exp": "1,5 года",
     "img": "assets/staff-vologda.webp"
    }
   ]
