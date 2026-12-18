@@ -1,0 +1,1266 @@
+window.CITIES = [
+ {
+  "slug": "arhangelsk",
+  "name": "Архангельск",
+  "address": "г. Архангельск, ул. Воскресенская 16, 28Н",
+  "in_city": "в Архангельске",
+  "hours": "Ежедневно с 09:00 до 21:00",
+  "phone": "+79303551042",
+  "phoneLabel": "8 (930) 355-10-42",
+  "telegram": "https://t.me/+79303551042",
+  "max": "https://max.ru/u/f9LHodD0cOLs_RHe2T8rnXSm0ZqoMOCjanVfkLie5LcK-jjx5cnAGRlu8xc",
+  "site": "https://epilyaziya.ru/arhangelsk/",
+  "priceUrl": "https://epilyaziya.ru/arhangelsk/#price",
+  "mapUrl": "https://yandex.ru/maps/org/lasermax/114082319097/",
+  "reviewUrl": "https://yandex.ru/maps/org/lasermax/114082319097/reviews/",
+  "staffName": "Карина",
+  "staffPhoto": "assets/staff-arhangelsk.webp",
+  "photo": "assets/studio-arhangelsk.webp",
+  "photoAlt": "Студия LaserMax в Архангельске",
+  "prices": [
+   {
+    "name": "Подмышки",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини классическое",
+    "price": 1840,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ноги полностью",
+    "price": 5690,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини глубокое",
+    "price": 2940,
+    "group": "Зоны"
+   },
+   {
+    "name": "Лицо полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Руки полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Живот полностью",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини",
+    "price": 3970,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Спина полностью",
+    "price": 4550,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ягодицы",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бёдра",
+    "price": 3450,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Голени",
+    "price": 4550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Голени",
+    "price": 3680,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини + Голени",
+    "price": 5930,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки до локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени",
+    "price": 6880,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки выше локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени + Бёдра",
+    "price": 9550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Шея",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бакенбарды",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Грудь (декольте)",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Всё тело",
+    "price": 11380,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Поясница",
+    "price": 1330,
+    "group": "Зоны"
+   }
+  ]
+ },
+ {
+  "slug": "vladimir",
+  "name": "Владимир",
+  "address": "г. Владимир, ул. Чайковского, д. 4, оф. 12, ЖК «Жемчужина»",
+  "in_city": "во Владимире",
+  "hours": "Ежедневно с 09:00 до 21:00",
+  "phone": "+79303551042",
+  "phoneLabel": "8 (930) 355-10-42",
+  "telegram": "https://t.me/+79303551042",
+  "max": "https://max.ru/u/f9LHodD0cOLs_RHe2T8rnXSm0ZqoMOCjanVfkLie5LcK-jjx5cnAGRlu8xc",
+  "site": "https://epilyaziya.ru/vladimir/",
+  "priceUrl": "https://epilyaziya.ru/vladimir/#price",
+  "mapUrl": "https://yandex.ru/maps/org/lasermax/194979282964/",
+  "reviewUrl": "https://yandex.ru/maps/org/lasermax/194979282964/reviews/",
+  "staffName": "Ксения",
+  "staffPhoto": "assets/staff-vladimir.webp",
+  "photo": "assets/studio-vladimir.webp",
+  "photoAlt": "Студия LaserMax во Владимире",
+  "prices": [
+   {
+    "name": "Подмышки",
+    "price": 1450,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини классическое",
+    "price": 2000,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ноги полностью",
+    "price": 6250,
+    "group": "Зоны"
+   },
+   {
+    "name": "Лицо полностью",
+    "price": 3650,
+    "group": "Зоны"
+   },
+   {
+    "name": "Руки полностью",
+    "price": 3650,
+    "group": "Зоны"
+   },
+   {
+    "name": "Живот полностью",
+    "price": 2350,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини",
+    "price": 4350,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Бёдра",
+    "price": 4350,
+    "group": "Зоны"
+   },
+   {
+    "name": "Шея",
+    "price": 1450,
+    "group": "Зоны"
+   },
+   {
+    "name": "Щёки",
+    "price": 1450,
+    "group": "Зоны"
+   },
+   {
+    "name": "Грудь (декольте)",
+    "price": 2350,
+    "group": "Зоны"
+   },
+   {
+    "name": "Поясница",
+    "price": 2350,
+    "group": "Зоны"
+   },
+   {
+    "name": "Спина полностью",
+    "price": 5000,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ягодицы",
+    "price": 2350,
+    "group": "Зоны"
+   },
+   {
+    "name": "Руки выше локтя",
+    "price": 2350,
+    "group": "Зоны"
+   },
+   {
+    "name": "Руки до локтя",
+    "price": 2350,
+    "group": "Зоны"
+   },
+   {
+    "name": "Верхняя губа",
+    "price": 1080,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подбородок",
+    "price": 1080,
+    "group": "Зоны"
+   },
+   {
+    "name": "Линия живота",
+    "price": 1080,
+    "group": "Зоны"
+   },
+   {
+    "name": "Область вокруг сосков",
+    "price": 1080,
+    "group": "Зоны"
+   },
+   {
+    "name": "Пальцы рук",
+    "price": 1080,
+    "group": "Зоны"
+   },
+   {
+    "name": "Кисти рук",
+    "price": 1080,
+    "group": "Зоны"
+   },
+   {
+    "name": "Межъягодичная впадина",
+    "price": 1080,
+    "group": "Зоны"
+   },
+   {
+    "name": "Паховые складки",
+    "price": 1080,
+    "group": "Зоны"
+   },
+   {
+    "name": "Пальцы ног",
+    "price": 1080,
+    "group": "Зоны"
+   },
+   {
+    "name": "Стопы",
+    "price": 1080,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини + Голени",
+    "price": 6550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Подмышки + Голени",
+    "price": 5000,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени",
+    "price": 7550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени + Бёдра",
+    "price": 10500,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Всё тело",
+    "price": 12550,
+    "group": "Комплексы"
+   }
+  ]
+ },
+ {
+  "slug": "vologda",
+  "name": "Вологда",
+  "address": "г. Вологда, ул. Сергея Орлова, дом 4, офис 106",
+  "in_city": "в Вологде",
+  "hours": "Ежедневно с 09:00 до 21:00",
+  "phone": "+79303551042",
+  "phoneLabel": "8 (930) 355-10-42",
+  "telegram": "https://t.me/+79303551042",
+  "max": "https://max.ru/u/f9LHodD0cOLs_RHe2T8rnXSm0ZqoMOCjanVfkLie5LcK-jjx5cnAGRlu8xc",
+  "site": "https://epilyaziya.ru/vologda/",
+  "priceUrl": "https://epilyaziya.ru/vologda/#price",
+  "mapUrl": "https://yandex.ru/maps/org/lasermax/79111730043/",
+  "reviewUrl": "https://yandex.ru/maps/org/lasermax/79111730043/reviews/",
+  "staffName": "Анна",
+  "staffPhoto": "assets/staff-vologda.webp",
+  "photo": "assets/studio-vologda.webp",
+  "photoAlt": "Студия LaserMax в Вологде",
+  "prices": [
+   {
+    "name": "Подмышки",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини классическое",
+    "price": 1840,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ноги полностью",
+    "price": 5690,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини глубокое",
+    "price": 2940,
+    "group": "Зоны"
+   },
+   {
+    "name": "Лицо полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Руки полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Живот полностью",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини",
+    "price": 3970,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Спина полностью",
+    "price": 4550,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ягодицы",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бёдра",
+    "price": 3450,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Голени",
+    "price": 4550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Голени",
+    "price": 3680,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини + Голени",
+    "price": 5930,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки до локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени",
+    "price": 6880,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки выше локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени + Бёдра",
+    "price": 9550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Шея",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бакенбарды",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Грудь (декольте)",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Всё тело",
+    "price": 11380,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Поясница",
+    "price": 1330,
+    "group": "Зоны"
+   }
+  ]
+ },
+ {
+  "slug": "ivanovo",
+  "name": "Иваново",
+  "address": "г. Иваново, ул. Жарова, д. 3, этаж 2 (Григ-центр)",
+  "in_city": "в Иванове",
+  "hours": "Ежедневно с 09:00 до 21:00",
+  "phone": "+79303551041",
+  "phoneLabel": "8 (930) 355-10-41",
+  "telegram": "https://t.me/+79303551041",
+  "max": "https://max.ru/u/f9LHodD0cOJON7ppXsXSVp40ZTUQDKGOO0VcrDKkWzNtGV-2z5ZngFsWRuc",
+  "site": "https://epilyaziya.ru/ivanovo/",
+  "priceUrl": "https://epilyaziya.ru/ivanovo/#price",
+  "mapUrl": "https://yandex.ru/maps/org/lasermax/197982956597/",
+  "reviewUrl": "https://yandex.ru/maps/org/lasermax/197982956597/reviews/",
+  "staffName": "Алёна",
+  "staffPhoto": "assets/staff-ivanovo.webp",
+  "photo": "assets/studio-ivanovo.webp",
+  "photoAlt": "Студия LaserMax в Иванове",
+  "prices": [
+   {
+    "name": "Подмышки",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини классическое",
+    "price": 1840,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ноги полностью",
+    "price": 5690,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини глубокое",
+    "price": 2940,
+    "group": "Зоны"
+   },
+   {
+    "name": "Лицо полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Руки полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Живот полностью",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини",
+    "price": 3970,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Спина полностью",
+    "price": 4550,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ягодицы",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бёдра",
+    "price": 3450,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Голени",
+    "price": 4550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Голени",
+    "price": 3680,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини + Голени",
+    "price": 5930,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки до локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени",
+    "price": 6880,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки выше локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени + Бёдра",
+    "price": 9550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Шея",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бакенбарды",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Грудь (декольте)",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Всё тело",
+    "price": 11380,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Поясница",
+    "price": 1330,
+    "group": "Зоны"
+   }
+  ]
+ },
+ {
+  "slug": "kostroma",
+  "name": "Кострома",
+  "address": "г. Кострома, ул. Советская, д. 21а, корпус 1, этаж 1, кабинет 102",
+  "in_city": "в Костроме",
+  "hours": "Ежедневно с 09:00 до 21:00",
+  "phone": "+79303551041",
+  "phoneLabel": "8 (930) 355-10-41",
+  "telegram": "https://t.me/+79303551041",
+  "max": "https://max.ru/u/f9LHodD0cOJON7ppXsXSVp40ZTUQDKGOO0VcrDKkWzNtGV-2z5ZngFsWRuc",
+  "site": "https://epilyaziya.ru/kostroma/",
+  "priceUrl": "https://epilyaziya.ru/kostroma/#price",
+  "mapUrl": "https://yandex.ru/maps/org/lasermax/167169302040/",
+  "reviewUrl": "https://yandex.ru/maps/org/lasermax/167169302040/reviews/",
+  "staffName": "Елизавета",
+  "staffPhoto": "assets/staff-kostroma.webp",
+  "photo": "assets/studio-kostroma.webp",
+  "photoAlt": "Студия LaserMax в Костроме",
+  "prices": [
+   {
+    "name": "Подмышки",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини классическое",
+    "price": 1840,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ноги полностью",
+    "price": 5690,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини глубокое",
+    "price": 2940,
+    "group": "Зоны"
+   },
+   {
+    "name": "Лицо полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Руки полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Живот полностью",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини",
+    "price": 3970,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Спина полностью",
+    "price": 4550,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ягодицы",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бёдра",
+    "price": 3450,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Голени",
+    "price": 4550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Голени",
+    "price": 3680,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини + Голени",
+    "price": 5930,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки до локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени",
+    "price": 6880,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки выше локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени + Бёдра",
+    "price": 9550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Шея",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бакенбарды",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Грудь (декольте)",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Всё тело",
+    "price": 11380,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Поясница",
+    "price": 1330,
+    "group": "Зоны"
+   }
+  ]
+ },
+ {
+  "slug": "petrozavodsk",
+  "name": "Петрозаводск",
+  "address": "г. Петрозаводск, ул. Федосовой, 31",
+  "in_city": "в Петрозаводске",
+  "hours": "Ежедневно с 09:00 до 21:00",
+  "phone": "+79303551041",
+  "phoneLabel": "8 (930) 355-10-41",
+  "telegram": "https://t.me/+79303551041",
+  "max": "https://max.ru/u/f9LHodD0cOJON7ppXsXSVp40ZTUQDKGOO0VcrDKkWzNtGV-2z5ZngFsWRuc",
+  "site": "https://epilyaziya.ru/petrozavodsk/",
+  "priceUrl": "https://epilyaziya.ru/petrozavodsk/#price",
+  "mapUrl": "https://yandex.ru/maps/org/lasermax/14087118266/",
+  "reviewUrl": "https://yandex.ru/maps/org/lasermax/14087118266/reviews/",
+  "staffName": "Диана",
+  "staffPhoto": "assets/staff-petrozavodsk.webp",
+  "photo": "assets/studio-petrozavodsk.webp",
+  "photoAlt": "Студия LaserMax в Петрозаводске",
+  "prices": [
+   {
+    "name": "Подмышки",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини классическое",
+    "price": 1840,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ноги полностью",
+    "price": 5690,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини глубокое",
+    "price": 2940,
+    "group": "Зоны"
+   },
+   {
+    "name": "Лицо полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Руки полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Живот полностью",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини",
+    "price": 3970,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Спина полностью",
+    "price": 4550,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ягодицы",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бёдра",
+    "price": 3450,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Голени",
+    "price": 4550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Голени",
+    "price": 3680,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини + Голени",
+    "price": 5930,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки до локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени",
+    "price": 6880,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки выше локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени + Бёдра",
+    "price": 9550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Шея",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бакенбарды",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Грудь (декольте)",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Всё тело",
+    "price": 11380,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Поясница",
+    "price": 1330,
+    "group": "Зоны"
+   }
+  ]
+ },
+ {
+  "slug": "rybinsk",
+  "name": "Рыбинск",
+  "address": "г. Рыбинск, ул. Чкалова, д. 64, ТЦ «Атриум», офис 113",
+  "in_city": "в Рыбинске",
+  "hours": "Ежедневно с 09:00 до 21:00",
+  "phone": "+79303551041",
+  "phoneLabel": "8 (930) 355-10-41",
+  "telegram": "https://t.me/+79303551041",
+  "max": "https://max.ru/u/f9LHodD0cOJON7ppXsXSVp40ZTUQDKGOO0VcrDKkWzNtGV-2z5ZngFsWRuc",
+  "site": "https://epilyaziya.ru/rybinsk/",
+  "priceUrl": "https://epilyaziya.ru/rybinsk/#price",
+  "mapUrl": "https://yandex.ru/maps/org/lasermax/156426511893/",
+  "reviewUrl": "https://yandex.ru/maps/org/lasermax/156426511893/reviews/",
+  "staffName": "Анастасия",
+  "staffPhoto": "assets/staff-rybinsk.webp",
+  "photo": "assets/studio-rybinsk.webp",
+  "photoAlt": "Студия LaserMax в Рыбинске",
+  "prices": [
+   {
+    "name": "Подмышки",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини классическое",
+    "price": 1840,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ноги полностью",
+    "price": 5690,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини глубокое",
+    "price": 2940,
+    "group": "Зоны"
+   },
+   {
+    "name": "Лицо полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Руки полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Живот полностью",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини",
+    "price": 3970,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Спина полностью",
+    "price": 4550,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ягодицы",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бёдра",
+    "price": 3450,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Голени",
+    "price": 4550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Голени",
+    "price": 3680,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини + Голени",
+    "price": 5930,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки до локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени",
+    "price": 6880,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки выше локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени + Бёдра",
+    "price": 9550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Шея",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бакенбарды",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Грудь (декольте)",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Всё тело",
+    "price": 11380,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Поясница",
+    "price": 1330,
+    "group": "Зоны"
+   }
+  ]
+ },
+ {
+  "slug": "cherepovets",
+  "name": "Череповец",
+  "address": "г. Череповец, Октябрьский проспект, д. 72а, вход со двора.",
+  "in_city": "в Череповце",
+  "hours": "Ежедневно с 09:00 до 21:00",
+  "phone": "+79303551042",
+  "phoneLabel": "8 (930) 355-10-42",
+  "telegram": "https://t.me/+79303551042",
+  "max": "https://max.ru/u/f9LHodD0cOLs_RHe2T8rnXSm0ZqoMOCjanVfkLie5LcK-jjx5cnAGRlu8xc",
+  "site": "https://epilyaziya.ru/cherepovets/",
+  "priceUrl": "https://epilyaziya.ru/cherepovets/#price",
+  "mapUrl": "https://yandex.ru/maps/org/lasermax/128521835166/",
+  "reviewUrl": "https://yandex.ru/maps/org/lasermax/128521835166/reviews/",
+  "staffName": "Валентина",
+  "staffPhoto": "assets/staff-cherepovets.webp",
+  "photo": "assets/studio-cherepovets.webp",
+  "photoAlt": "Студия LaserMax в Череповце",
+  "prices": [
+   {
+    "name": "Подмышки",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини классическое",
+    "price": 1840,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ноги полностью",
+    "price": 5690,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини глубокое",
+    "price": 2940,
+    "group": "Зоны"
+   },
+   {
+    "name": "Лицо полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Руки полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Живот полностью",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини",
+    "price": 3970,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Спина полностью",
+    "price": 4550,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ягодицы",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бёдра",
+    "price": 3450,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Голени",
+    "price": 4550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Голени",
+    "price": 3680,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини + Голени",
+    "price": 5930,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки до локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени",
+    "price": 6880,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки выше локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени + Бёдра",
+    "price": 9550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Шея",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бакенбарды",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Грудь (декольте)",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Всё тело",
+    "price": 11380,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Поясница",
+    "price": 1330,
+    "group": "Зоны"
+   }
+  ]
+ },
+ {
+  "slug": "yaroslavl",
+  "name": "Ярославль",
+  "address": "г. Ярославль, ул. Собинова, д. 54, кабинет 24, домофон 4",
+  "in_city": "в Ярославле",
+  "hours": "Ежедневно с 09:00 до 21:00",
+  "phone": "+79303551042",
+  "phoneLabel": "8 (930) 355-10-42",
+  "telegram": "https://t.me/+79303551042",
+  "max": "https://max.ru/u/f9LHodD0cOLs_RHe2T8rnXSm0ZqoMOCjanVfkLie5LcK-jjx5cnAGRlu8xc",
+  "site": "https://epilyaziya.ru/yaroslavl/",
+  "priceUrl": "https://epilyaziya.ru/yaroslavl/#price",
+  "mapUrl": "https://yandex.ru/maps/org/lasermax/194969509492/",
+  "reviewUrl": "https://yandex.ru/maps/org/lasermax/194969509492/reviews/",
+  "staffName": "Анна",
+  "staffPhoto": "assets/staff-yaroslavl.webp",
+  "photo": "assets/studio-yaroslavl.webp",
+  "photoAlt": "Студия LaserMax в Ярославле",
+  "prices": [
+   {
+    "name": "Подмышки",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини классическое",
+    "price": 1840,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ноги полностью",
+    "price": 5690,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини глубокое",
+    "price": 2940,
+    "group": "Зоны"
+   },
+   {
+    "name": "Лицо полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Руки полностью",
+    "price": 3310,
+    "group": "Зоны"
+   },
+   {
+    "name": "Живот полностью",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини",
+    "price": 3970,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Спина полностью",
+    "price": 4550,
+    "group": "Зоны"
+   },
+   {
+    "name": "Ягодицы",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бёдра",
+    "price": 3450,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Голени",
+    "price": 4550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Голени",
+    "price": 3680,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бикини + Голени",
+    "price": 5930,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки до локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени",
+    "price": 6880,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Руки выше локтя",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Подмышки + Бикини + Голени + Бёдра",
+    "price": 9550,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Шея",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Бакенбарды",
+    "price": 1330,
+    "group": "Зоны"
+   },
+   {
+    "name": "Грудь (декольте)",
+    "price": 2130,
+    "group": "Зоны"
+   },
+   {
+    "name": "Всё тело",
+    "price": 11380,
+    "group": "Комплексы"
+   },
+   {
+    "name": "Поясница",
+    "price": 1330,
+    "group": "Зоны"
+   }
+  ]
+ }
+];

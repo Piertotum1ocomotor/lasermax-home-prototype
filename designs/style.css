@@ -1,0 +1,445 @@
+@font-face{font-family:Montserrat;src:url(assets/montserrat.ttf) format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:Prata;src:url(assets/font-display.woff2) format('woff2');font-display:swap}
+:root{--ink:#19181d;--beige:#e4cfbd;--milk:#fff3e9;--red:#bb302b;--line:#19181d30;--gutter:max(5vw,(100vw - 1440px)/2);--radius:0px;--serif:Prata,Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:450 16px/1.55 Montserrat,Arial,sans-serif}
+svg{height:20px;width:20px;flex:none;vertical-align:middle}
+img{display:block;width:100%;object-fit:cover}
+a,button,select,summary{font:inherit;cursor:pointer;color:inherit;text-decoration:none;background:none;border:none;padding:0;transition:color .18s,background-color .18s,border-color .18s}
+:focus-visible{outline:3px solid #e78332;outline-offset:3px}
+h1,h2,h3,p,figure,ol{margin:0}
+h1,h2{font:400 clamp(36px,4.4vw,76px)/1.13 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:clamp(32px,3.35vw,56px)}
+h3{font-weight:600;font-size:20px;margin-bottom:6px}
+p{font-size:clamp(16px,1.28vw,21px);max-width:41ch}
+small{display:block;font-size:13px;font-weight:450;color:#59545a}
+.pad{padding-block:clamp(66px,7vw,120px)}
+.wrap{padding-inline:var(--gutter)}
+.spread,.actions,.head,.strip,.pick,.btn,nav,.link,.phone,.steer,.switch,.row,.more,footer{display:flex;align-items:center;gap:14px}
+.spread,.head,.switch,.more,.row,footer{justify-content:space-between}
+.actions{flex-wrap:wrap;margin-top:34px}
+.link,.phone,.pick,.btn{display:inline-flex;justify-content:center;font-size:14px;gap:9px;font-weight:600;min-height:44px}
+.link{border-bottom:1px solid currentColor;min-height:32px}
+.link svg,.pick svg:last-child{width:17px}
+.btn{font-weight:600;padding:14px 29px;border-radius:var(--radius);background:var(--red);color:white;border:1px solid transparent;min-height:52px}
+.alt{background:none;border-color:currentColor;color:inherit;gap:20px}
+.kicker{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.14em;margin-bottom:18px}
+.strip{justify-content:center;font-weight:600;font-size:13px;padding:9px 0;background:var(--red);color:#fff;gap:11px}
+.strip svg{width:18px;height:18px}
+.head{min-height:83px}
+.brand img{width:148px;object-fit:contain}
+header .brand img{filter:brightness(0)}
+nav{gap:clamp(16px,2.4vw,50px);font-size:14px;font-weight:550;justify-content:center}
+header .btn{min-height:44px;padding:11px 27px}
+button.menu{display:none;width:44px;height:44px}
+button.menu svg{width:26px;height:26px}
+.hero p{margin-top:18px}
+.hero h1{font-size:clamp(68px,6.65vw,115px)}
+/* Thérapie */
+.therapie{--gutter:max(4vw,(100vw - 1500px)/2);--radius:48px}
+.therapie .hero{min-height:clamp(510px,41vw,770px);display:flex;align-items:flex-end;padding-block:5vw;background:linear-gradient(85deg,#0e0c12c9,transparent 69%),url(assets/serenity-hero.webp) center 44%/cover;color:#fff}
+.therapie .hero .btn{min-width:184px}
+.therapie .hero .kicker,.gallery .kicker{color:var(--beige)}
+.gallery{background:var(--ink);color:#fff;padding-block:clamp(58px,5vw,96px)}
+.gallery .spread{align-items:flex-end}
+.steer .link{margin-right:24px}
+.circle,.close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:white;color:var(--ink)}
+.rail{display:flex;gap:20px;overflow:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding:36px var(--gutter) 0;scroll-padding-left:var(--gutter);scrollbar-width:none}
+.card{flex:none;width:clamp(280px,26vw,414px);scroll-snap-align:start;display:flex;flex-direction:column;gap:13px;text-align:left}
+.card img{height:clamp(245px,21vw,345px);margin-bottom:8px}
+.card:first-child img,.tiles button:first-child img{object-position:85% center}
+.card span{font-size:21px}
+.card b{color:var(--beige);display:flex;justify-content:space-between;width:100%;margin-top:auto}
+.tariffs,.split,.therapie .visit,#faq{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+.tariffs .photo{height:100%;background:url(assets/face.webp) center/cover}
+.therapie .visit{color:white;background:linear-gradient(90deg,#17131b35,#17131bd9),url(assets/choice.webp) center/cover}
+/* Milan */
+.milan{--radius:4px;--gutter:max(7vw,(100vw - 1390px)/2)}
+.milan .hero{display:grid;grid-template-columns:52% 48%;background:#faf2ea}
+.model{background:white url(assets/girl_service.webp) 79% center/116% auto no-repeat;background-blend-mode:multiply;background-color:#faf2ea}
+.offer{padding:clamp(44px,4vw,84px) var(--gutter) clamp(44px,4vw,84px) 4vw}
+.milan h1{font-size:clamp(50px,4.9vw,94px)}
+
+.milan .alt{border:none;padding-inline:10px}
+.facts{display:flex;justify-content:space-between;background:var(--beige);padding-block:26px;gap:12px}
+.facts>*{display:flex;align-items:center;gap:12px;font-size:clamp(14px,1.18vw,21px);font-weight:550}
+.facts svg{width:28px;height:28px}
+.split{gap:0}
+.split>div:not(.photo){padding-block:6vw;padding-inline:var(--gutter) 5vw}
+.split>div:last-child:not(.photo){padding-inline:5vw var(--gutter)}
+.split .photo{height:100%;background:url(assets/legs.webp) 59% center/cover}
+#visit.split .photo{background-image:url(assets/procedure.webp)}
+#visit.split{background:#f9f6f3}
+/* Láserum */
+.laserum{--radius:8px;--gutter:max(8vw,(100vw - 1380px)/2)}
+.laserum .hero{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(95deg,#120d12b5,#120d1288 47%,#120d1222),url(assets/procedure.webp) center 45%/cover;color:#fff;padding-block:3.7vw}
+.laserum h1,.laserum h2{font:650 clamp(38px,5.25vw,95px)/1.07 Montserrat,sans-serif;letter-spacing:-.05em}
+.laserum h2{font-size:clamp(32px,2.95vw,60px)}
+.laserum h1 span{font-size:.68em;font-weight:500}
+.intro p{border-top:1px solid #fff9;margin-top:26px;padding-top:22px;max-width:36ch}
+.intro .btn:first-child{display:none}
+aside{position:fixed;right:0;top:56%;z-index:2;box-shadow:0 1px 15px #19181d26;border-radius:8px 0 0 8px;overflow:hidden}
+aside .btn,aside a{border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;width:72px;height:82px;font-weight:600;font-size:12px;gap:6px;padding:0}
+aside a{background:white}
+aside svg{width:26px;height:26px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:35px 0 58px}
+.tiles button{text-align:left;font-size:14px}
+.tiles img{aspect-ratio:1.48;border-radius:var(--radius)}
+.tiles span{font-size:clamp(17px,1.5vw,27px);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:6px;margin:16px 0 4px}
+.tiles b{font-size:17px}
+.laserum .list{max-width:900px;margin:auto}
+.laserum #faq{color:white;background:var(--ink);grid-template-columns:1fr}
+.laserum #faq details{border-color:#fff4}
+.laserum #faq summary svg{color:var(--beige)}
+.laserum #location .contacts .pick{font:650 clamp(25px,2.7vw,52px) Montserrat,sans-serif}
+.laserum #faq summary:hover{color:var(--beige)}
+.visit>div>p,.split p{margin-top:16px}
+.laserum li span{color:var(--red);font:600 36px Montserrat}
+/* Цены, студии и ответы */
+.list{margin-top:32px}
+.switch{gap:6px;margin-bottom:10px}
+.switch>div{display:flex;gap:25px}
+.switch button{border-bottom:2px solid transparent;font-weight:550;color:#696267;padding-block:10px}
+.switch button[aria-pressed=true]{border-color:var(--red);color:var(--ink)}
+.switch small{text-align:right}
+.row{border-bottom:1px solid var(--line);width:100%;min-height:56px;padding:10px 0;text-align:left}
+.row b{margin-left:auto;font-weight:600;white-space:nowrap}
+.row svg{color:var(--red)}
+.more{margin-top:20px}
+.more button[aria-expanded=true] svg{transform:rotate(180deg)}
+ol{list-style:none;padding:0;margin:28px 0}
+li{display:flex;gap:22px;align-items:flex-start;border-top:1px solid #8885;padding:18px 0;font-size:15px}
+li span{font:400 36px var(--serif)}
+.visit .btn{margin-top:25px}
+#location{display:grid;grid-template-columns:1fr 1.15fr .72fr;align-items:center;gap:4vw}
+.interior{height:clamp(320px,32vw,560px)}
+figure img{height:clamp(210px,21vw,420px);object-position:center 30%}
+figcaption{margin-top:12px;font-size:18px;font-weight:550}
+.contacts .pick{font:400 clamp(30px,3vw,50px) var(--serif);letter-spacing:-.04em}
+.contacts .pick svg{width:25px;height:25px}
+.contacts p{margin:20px 0 10px}
+.contacts .actions{gap:24px;margin-top:20px}
+.contacts .phone{font-size:16px}
+#reviews{margin-top:18px;scroll-margin-top:55vh}
+#faq{grid-template-columns:.8fr 1.2fr;align-items:start;background:#f8f5f2}
+details{border-top:1px solid #19181d35}
+details:last-child{border-bottom:1px solid #19181d35}
+summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;list-style:none;font-weight:550}
+summary::-webkit-details-marker{display:none}
+details[open] summary svg{transform:rotate(45deg)}
+details p{font-size:16px;max-width:60ch;padding-bottom:24px}
+details a{text-decoration:underline;text-underline-offset:3px}
+footer{padding-block:36px;background:var(--ink);color:white;flex-wrap:wrap}
+/* Запись */
+html:has(dialog[open]){overflow:hidden}
+dialog{color:var(--ink);border:none;border-radius:12px;width:min(460px,94vw);max-height:92dvh;padding:36px;overscroll-behavior:contain}
+dialog::backdrop{background:#161119a8}
+.close{position:absolute;top:9px;right:9px}
+dialog h2,.booking h2{font-size:29px;margin-bottom:20px;letter-spacing:-.03em}
+dialog.menu nav,dialog.menu{flex-direction:column;align-items:flex-start;gap:0}
+dialog.menu[open]{display:flex}
+dialog.menu nav a{line-height:48px;font-size:18px}
+dialog.menu .btn{margin-top:20px}
+.cities a,.chooser a{border-top:1px solid var(--line);width:100%;display:flex;align-items:center;justify-content:space-between;min-height:52px}
+.cities [aria-current]{color:var(--red)}
+.booking{background:white;color:var(--ink)}
+.hero .booking{width:clamp(345px,28vw,470px);flex:none;padding:32px;border-radius:var(--radius)}
+.booking label{position:relative;display:block;font-size:12px;margin-top:14px;color:#686266}
+select{display:block;appearance:none;font-size:16px;font-weight:550;width:100%;padding:6px 26px 9px 0;border-bottom:1px solid var(--line);color:var(--ink);border-radius:0;text-overflow:ellipsis}
+.booking label svg{position:absolute;right:0;bottom:12px;pointer-events:none;color:var(--ink)}
+.composition{margin-top:9px;font-size:13px}
+.amount{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;font-size:14px}
+.amount strong{font-size:21px;font-weight:600}
+.booking .where{display:flex;gap:9px;align-items:flex-start;font-size:14px;margin:16px 0}
+.booking .btn{width:100%;padding-inline:10px;gap:10px}
+.booking small{text-align:center;margin:10px auto;font-size:12px}
+.booking .phone{display:flex}
+@media(hover:hover){
+  a:hover,button:hover,summary:hover{color:var(--red)}
+  .strip:hover,.btn:hover,.circle:hover{background:#942521;color:white}
+  .alt:hover{background:white;color:var(--ink)}
+  .card:hover{color:var(--beige)}
+  footer a:hover{color:var(--beige)}
+}
+@media(min-width:961px){
+  .milan #location{grid-template-columns:1fr 1fr;column-gap:0;padding:0;row-gap:22px}
+  .milan #location .interior{grid-row:span 2;height:100%;max-height:680px}
+  .milan #location .contacts{grid-row:1;grid-column:1;padding:5vw 4vw 0 var(--gutter);align-self:end}
+  .milan #location figure{display:flex;gap:20px;grid-column:1;grid-row:2;align-self:start;align-items:center;padding:0 4vw 5vw var(--gutter)}
+  .milan #location figure img{width:90px;height:90px;border-radius:50%}
+}
+@media(max-width:1120px){
+  :root,.milan{--gutter:4vw}
+  .laserum{--gutter:5vw}
+  .laserum .hero{padding-right:85px}
+  .laserum h1{font-size:5.1vw}
+  .brand img{width:130px}
+  header nav{font-size:13px;gap:1.4vw}
+  header .btn{padding-inline:18px}
+  .head{gap:10px}
+  .offer{padding-left:2vw}
+  .offer .actions{gap:8px}
+  .btn{padding-inline:22px}
+  .split>div:not(.photo),.split>div:last-child:not(.photo){padding-inline:4vw}
+  #location{gap:3vw}
+}
+@media(max-width:960px){
+  button.menu{display:block}
+  .head{gap:14px;min-height:72px}
+  .head .btn{margin-left:auto}
+  .hero h1{font-size:8vw}
+  .milan h1{font-size:5.6vw}
+  .laserum .hero{padding-right:var(--gutter)}
+  .laserum h1{font-size:5.4vw}
+  .hero .booking{width:320px;padding:24px}
+  aside{top:auto;bottom:0;width:100%;display:flex;border-radius:0;background:white;padding-bottom:env(safe-area-inset-bottom)}
+  aside .btn,aside a{flex:1;flex-direction:row;height:54px;font-size:14px;gap:12px}
+  .laserum footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .split .spread,.tariffs .spread,.facts{flex-wrap:wrap;gap:4px}
+  .split .list,.tariffs .list{margin-top:10px}
+  .switch{flex-wrap:wrap}
+  .switch>div{gap:15px}
+  #location{grid-template-columns:1fr 1.2fr;gap:32px}
+  #location figure{grid-column:2;display:flex;align-items:center;gap:16px}
+  #location figure img{width:90px;height:90px;border-radius:50%}
+  #location .interior{grid-row:span 2;height:100%;max-height:510px}
+  .intro p{margin-right:30px}
+  #faq{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+  :root,.therapie,.milan,.laserum{--gutter:5vw}
+  body{font-size:15px}
+  .strip{font-size:12px;gap:8px}
+  .head{min-height:64px;gap:9px}
+  .brand img{width:min(29vw,128px)}
+  .head .pick{margin-left:auto}
+  header .pick{font-size:13px;gap:5px}
+  button.menu{margin-right:-8px}
+  .pad{padding-block:52px}
+  .actions{margin-top:25px;gap:10px}
+  .btn{font-size:14px;padding:12px 18px;gap:9px;min-height:48px}
+  .hero h1{font-size:clamp(43px,11.7vw,69px)}
+  h2{font-size:clamp(29px,7.2vw,40px)}
+  .spread{flex-wrap:wrap;gap:8px}
+  .kicker{font-size:11px;margin-bottom:12px}
+  .therapie .hero{background:linear-gradient(0deg,#100e13f5,#100e1380 52%,transparent 85%),url(assets/serenity-hero-mobile.webp) center 31%/cover;min-height:clamp(485px,65svh,660px);padding-block:37px}
+  .therapie .hero .btn{min-width:0}
+  .therapie .actions .btn{flex:1;white-space:nowrap;padding-inline:8px}
+  .gallery{padding-block:42px}
+  .gallery .spread{align-items:center;gap:15px}
+  .steer{width:100%;gap:8px}
+  .steer .link{margin-right:auto}
+  .rail{padding-top:18px;gap:12px}
+  .card{width:75vw;font-size:16px}
+  .card img{height:67vw}
+  .tariffs,.split,.therapie .visit,#faq,.milan .hero{grid-template-columns:1fr}
+  .tariffs .photo{display:none}
+  .therapie .visit{background:linear-gradient(#15121ace,#15121ae6),url(assets/choice.webp) 78% center/cover}
+  .milan .model{height:48vw;background-size:100% auto}
+  .milan .offer{padding:18px var(--gutter) 32px}
+  .milan h1{font-size:clamp(42px,10.8vw,62px)}
+  .milan .offer .actions{justify-content:flex-start}
+  .milan .offer p{margin-top:12px}
+  .milan .offer .kicker{letter-spacing:.08em}
+  .facts{padding-block:18px;gap:12px 18px;justify-content:flex-start}
+  .facts>*{gap:8px;font-size:13px}
+  .facts svg{width:20px;height:20px}
+  .split>div:not(.photo),.split>div:last-child:not(.photo){padding:42px var(--gutter)}
+  .split .photo{height:58vw}
+  #visit.split .photo{display:none}
+  .laserum .hero{min-height:clamp(465px,62svh,585px);padding-block:37px;align-items:flex-end;background:linear-gradient(0deg,#1d1015eb,#17131b80 65%,#17131b12),url(assets/procedure.webp) 45% center/cover}
+  .laserum .hero .booking{display:none}
+  .laserum h1{font-size:clamp(39px,10.25vw,63px)}
+  .laserum h1 span{font-size:.74em}
+  .intro p{margin:18px 0 0;padding-top:18px}
+  .intro .btn:first-child{display:flex}
+  .intro .btn{padding-inline:12px;font-size:13px}
+  .tiles{display:flex;gap:12px;overflow:auto;scroll-snap-type:x mandatory;margin:24px 0;scrollbar-width:none}
+  .tiles button{flex:none;width:78%;scroll-snap-align:start}
+  .switch{gap:4px 10px}
+  .switch small{font-size:12px}
+  .row{gap:8px;min-height:52px}
+  .more .link{font-size:13px}
+  .visit .btn{margin-top:18px}
+  #location{grid-template-columns:1fr;gap:24px}
+  #location figure{grid-column:auto;display:flex}
+  #location .interior{grid-row:auto;height:74vw}
+  #location .contacts{grid-row:1}
+  .contacts .pick{font-size:clamp(25px,7.6vw,36px)}
+  footer{flex-direction:column;align-items:flex-start;gap:12px}
+  dialog{padding:30px 22px}
+  dialog h2,.booking h2{font-size:24px;margin-bottom:14px}
+}
+@media(max-width:375px){
+  .strip{font-size:11px}
+  .head .pick svg:first-child{display:none}
+  .milan .alt,.intro .btn,.milan .offer .btn,.therapie .hero .btn{font-size:12px;padding-inline:8px}
+  .intro .alt svg{display:none}
+  .more .link{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){html,.rail{scroll-behavior:auto}*{transition:none!important}}
+
+/* Нижняя часть страниц */
+.therapie #faq{background:var(--ink);color:white}
+.therapie #faq details{border-color:#fff5}
+.therapie #faq summary:hover,.therapie #faq a:hover{color:var(--beige)}
+.therapie footer{border-top:1px solid #fff3}
+.milan #location{background:var(--milk)}
+.milan #faq{background:white;display:block;max-width:1120px;margin:auto}
+.milan #faq h2{text-align:center;margin-bottom:34px}
+.milan #faq summary svg{color:var(--red)}
+.milan footer,.laserum footer{display:grid;gap:25px;grid-template-columns:1fr}
+footer>div{display:flex;align-items:center;flex-wrap:wrap;gap:26px}
+footer>div:last-child{border-top:1px solid #fff3;padding-top:18px}
+.milan footer .brand{margin-right:auto}
+.laserum .visit{text-align:left;background:white;display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center;border-top:1px solid var(--line)}
+.laserum .visit p{margin-inline:0}
+.laserum ol{display:block;margin:0}
+.laserum li{display:flex;gap:20px}
+.laserum li:first-child{border:0}
+.laserum li span{line-height:1}
+.laserum li svg{width:34px;height:34px}
+.laserum #location{background:var(--beige);grid-template-columns:1.25fr 1fr .8fr;gap:2vw}
+.laserum #location .interior,.laserum #location figure img{border-radius:var(--radius)}
+.laserum #location figure{align-self:end}
+.laserum #location figcaption small{color:var(--ink)}
+.laserum #faq{gap:30px;background:white;color:var(--ink)}
+.laserum #faq details{border:none;background:#f8f6f4;border-radius:var(--radius);margin-bottom:10px;padding:0 24px}
+.laserum #faq summary svg,.laserum #faq summary:hover{color:var(--red)}
+.laserum footer{background:var(--milk);color:var(--ink)}
+.laserum footer .brand img{filter:brightness(0)}
+.laserum footer>div{justify-content:center}
+.laserum footer>div:last-child{border-color:var(--line)}
+.laserum footer a:hover{color:var(--red)}
+@media(max-width:960px){
+  .laserum #location{grid-template-columns:1fr 1fr}
+  .laserum #location .contacts{grid-row:1;grid-column:1}
+  .laserum #location figure{grid-column:1}
+}
+@media(max-width:740px){
+  .laserum .visit{grid-template-columns:1fr;gap:28px}
+  .laserum #location{grid-template-columns:1fr 1fr;gap:15px;align-items:start}
+  .laserum #location .contacts{grid-column:span 2;margin-bottom:20px}
+  .laserum #location .interior{height:60vw}
+  .laserum #location figure{grid-column:2;display:block;align-self:start}
+  .laserum #location figure img{width:100%;height:60vw}
+  .laserum #faq details{padding-inline:16px}
+  .laserum #faq summary{gap:8px;padding-block:18px}
+  footer>div{gap:12px 20px}
+  .laserum footer>div{flex-direction:column}
+  .milan footer>div{justify-content:space-between}
+  .milan footer .brand{margin-right:0}
+  .milan footer .btn{padding-inline:11px}
+}
+.booking .notice{margin-top:14px;font-size:14px;color:#952421}
+.booking button:disabled{cursor:not-allowed;color:white;background:#69656a;margin-bottom:10px}
+details[open] summary svg{transform:rotate(45deg) scale(.85)}
+
+/* Единая шапка */
+header{--gutter:max(4.5vw,(100vw - 1440px)/2);--radius:30px}
+header .designs{min-height:46px;background:var(--ink);color:#e5e0df;gap:8px;padding:4px 10px}
+.designs a{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 26px;border-radius:22px;font-size:14px;white-space:nowrap}
+.designs span{font-size:11px;font-weight:500;opacity:.78}
+.designs a:hover{background:#ffffff18;color:white}
+.designs a[aria-current]{color:var(--ink);background:var(--milk)}
+.head{min-height:75px}
+.network header .pick{margin-right:auto;margin-left:3vw}
+dialog.menu nav{width:100%;margin-bottom:12px}
+dialog.menu nav a{display:flex;justify-content:space-between;align-items:center;width:100%;border-bottom:1px solid var(--line);font-size:16px}
+dialog.menu nav a::after{content:"→";color:var(--red)}
+dialog.menu .btn{width:100%}
+dialog.connect section{padding:18px 0;border-top:1px solid var(--line)}
+dialog.connect h3{font-size:16px}
+dialog.connect .link{margin-right:16px}
+dialog.connect .phone{color:var(--red);font-size:18px}
+
+/* Главная сети */
+.network .hero h1{max-width:12ch}
+.network .hero h1 span{display:block;font-size:.65em;letter-spacing:-.035em;margin-top:.22em;line-height:1.2}
+.network .deal{font-size:clamp(18px,1.46vw,28px);font-weight:650;margin-top:24px}
+.network .deal+p{margin-top:8px;text-wrap:pretty}
+.network .hero .actions{margin-top:26px}
+.network .hero .btn{display:inline-flex}
+.network .hero .btn svg{margin-left:16px}
+.network .destination h3{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:clamp(18px,1.4vw,26px);font-weight:600}
+.network .destination p{font-size:14px;opacity:.86}
+.network .destination:hover h3 svg{transform:translateX(4px)}
+.network .destination h3 svg{transition:transform .2s}
+.therapie.network .hero h1{font-size:clamp(62px,5.2vw,104px);max-width:16ch}
+.therapie.network .destination{flex:none;width:clamp(290px,24vw,400px);scroll-snap-align:start}
+.therapie.network .destination img{height:clamp(290px,27vw,440px);margin-bottom:20px}
+.therapie.network .destination p{color:var(--beige)}
+.therapie.network .destination:hover{color:var(--beige)}
+.network .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 30px;margin-top:42px}
+.milan.network .hero h1{font-size:clamp(52px,4.4vw,92px)}
+.milan.network .deal{color:var(--red)}
+.milan.network .grid{gap:28px}
+.milan.network .destination{display:flex;gap:20px;align-items:center;border-top:1px solid var(--line);padding-top:24px}
+.milan.network .destination img{width:23%;aspect-ratio:2/3;object-fit:contain}
+.milan.network .destination div{flex:1}
+.milan.network .destination h3{font-size:clamp(17px,1.32vw,22px)}
+.laserum.network .hero{padding-right:var(--gutter)}
+.laserum.network .hero h1{font-size:clamp(49px,5vw,90px);max-width:14ch}
+.laserum.network .intro p{border:none;padding:0;margin-right:0}
+.laserum.network .intro .deal{border-top:1px solid #fff9;padding-top:22px}
+.laserum.network .intro .actions{display:none}
+.chooser{background:#fff;color:var(--ink);border-radius:var(--radius);padding:24px 32px;width:clamp(304px,27vw,435px);flex:none}
+.chooser h2{font-size:25px;margin-bottom:16px}
+.chooser a{min-height:44px;font-size:15px}
+.chooser svg,.destination h3 svg{color:var(--red)}
+.therapie .destination h3 svg{color:var(--beige)}
+.laserum.network .destination img{height:clamp(220px,21vw,412px);border-radius:var(--radius);margin-bottom:14px}
+.laserum.network footer{padding-bottom:36px}
+@media(max-width:1040px){
+  .milan.network .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .laserum.network .hero h1{font-size:5.6vw}
+  .laserum.network .intro{width:52%}
+  .laserum.network .intro .deal{font-size:17px}
+}
+@media(max-width:960px){
+  header .head nav{display:none}
+  .head .btn{margin-left:auto}
+  .network header .pick{margin-right:auto}
+  .network .grid{gap:30px 15px}
+  .milan.network .hero h1{font-size:5vw}
+  .milan.network .hero h1 span{font-size:.75em}
+  .milan.network .deal{font-size:16px}
+}
+@media(max-width:740px){
+  header .designs{padding:4px 8px;gap:2px}
+  .designs a{flex:1;max-width:145px;padding:9px 4px;font-size:13px;gap:5px}
+  .designs span{font-size:10px}
+  header .head{min-height:62px}
+  .head .btn:not(.connect){display:none}
+  .head .connect{padding:8px 14px;font-size:13px;min-height:40px;gap:5px}
+  .head .connect svg,.network header .pick svg:first-child{display:none}
+  .network header .pick{margin:0 auto}
+  .network .hero h1 span{font-size:.63em;margin-top:.25em}
+  .network .hero .deal{font-size:clamp(15px,4vw,20px);margin-top:22px}
+  .network .hero .deal+p{font-size:15px}
+  .network .hero .actions{margin-top:20px}
+  .therapie.network .hero h1,.milan.network .hero h1,.laserum.network .hero h1{font-size:clamp(39px,10.5vw,65px)}
+  .therapie.network .steer{width:auto}
+  .therapie.network .destination{width:76vw}
+  .therapie.network .destination img{height:72vw}
+  .therapie.network #cities .spread{align-items:flex-end}
+  .network .grid,.milan.network .grid{grid-template-columns:1fr;gap:18px;margin-top:26px}
+  .milan.network .destination{padding-top:18px}
+  .milan.network .destination img{width:60px}
+  .milan.network .hero h1 span{font-size:.65em}
+  .laserum.network .intro{width:100%}
+  .laserum.network .intro .actions{display:flex}
+  .laserum.network .chooser{display:none}
+  .laserum.network .destination{display:flex;align-items:center;gap:16px}
+  .laserum.network .destination img{width:30%;height:115px;margin:0}
+  .laserum.network .destination div{flex:1}
+}
+@media(max-width:375px){
+  .designs a{font-size:12px}
+  .head .connect{font-size:12px;padding:8px 10px}
+  .network .head .brand img{width:26vw}
+  .network .head .pick{font-size:12px;gap:3px}
+  .therapie.network .hero h1,.milan.network .hero h1,.laserum.network .hero h1{font-size:11.5vw}
+  .network .hero .deal{font-size:14px}
+}
