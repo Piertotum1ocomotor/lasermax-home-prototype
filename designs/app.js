@@ -234,7 +234,7 @@ function visitPricing(t) {
   }).join('');
   return `<div class="visit-pricing${intro?'':' standard-only'}">
     <div class="visit-select"><label>Ваша студия<select name="visitBranch" autocomplete="off"><option value="" disabled ${t?'':'selected'}>Выберите город</option>${cities.map(c=>`<option value="${c.slug}" ${t===c?'selected':''}>${c.name}</option>`).join('')}</select>${icon('down')}</label>
-      ${t?`<div><b>${t.address}</b><small>${t.hours}</small>${call(t)}</div>`:'<p>Эти цены действуют в восьми городах сети. Во Владимире отдельный прайс. Выберите город для записи.</p>'}
+      ${t?`<div><b>${t.address}</b><small>${t.hours}</small>${call(t)}</div>`:''}
     </div>
     ${!intro?'<p>Во Владимире действует скидка 50% на первую процедуру. Ниже обычные цены. Уточните у администратора, на какие зоны и комплексы распространяется скидка.</p>':''}
     <div class="visit-row visit-columns"><span>Зона или комплекс</span><span>Обычная цена</span>${intro?'<span>Первый визит</span>':''}</div>${rows}
