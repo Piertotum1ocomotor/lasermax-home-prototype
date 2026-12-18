@@ -3,7 +3,22 @@
 const {design, section} = window.ROUTE;
 const view = {'1':'therapie','2':'milan','3':'laserum'}[design];
 const cities = window.CITIES;
-const city = cities.find(c=>c.slug===window.ROUTE.city) || null;
+const routeCity = cities.find(c=>c.slug===window.ROUTE.city) || null;
+// Only store the branch slug in this tab. The city in the actual URL always wins.
+const cityKey = window.STATIC_BUILD ? '' : 'LaserMax:city:'+new URL(document.baseURI).pathname;
+function rememberBranch(c) {
+  if (c && cityKey) try { sessionStorage.setItem(cityKey,c.slug); } catch {}
+}
+function lastBranch() {
+  if (cityKey) try {
+    const slug = sessionStorage.getItem(cityKey);
+    return cities.find(c=>c.slug===slug) || null;
+  } catch {}
+  return null;
+}
+rememberBranch(routeCity);
+const city = routeCity || lastBranch();
+
 const url = (destination, place=city, number=design) => window.urlFor(destination,place,number) || './';
 const local = id => url('home')+'#'+id;
 let service = city?.prices[window.ROUTE.serviceIndex ?? 0];
@@ -47,11 +62,11 @@ const navGroups = [
 ];
 const sitemap = () => navGroups.map(([title,keys])=>`<nav aria-label="${title}"><strong>${title}</strong>${keys.map(key=>routeLink(key)).join('')}</nav>`).join('');
 function header() {
-  const tabs = window.PRODUCTION ? '' : ['1','2','3'].map(key=>`<a href="${url(section,city,key)}" ${key===design?'aria-current="page"':''}>${key}</a>`).join('');
+  const tabs = window.PRODUCTION ? '' : ['1','2','3'].map(key=>`<a href="${url(section,routeCity,key)}" ${key===design?'aria-current="page"':''}>${key}</a>`).join('');
   const nav = `<nav aria-label="Основное меню">${['services','prices','visit','reviews','contacts'].map(key=>routeLink(key)).join('')}</nav>`;
   return `${window.PRODUCTION?'':`<nav class="designs" aria-label="Варианты дизайна">${tabs}</nav>`}
     <div class="head wrap">${logo}${pick()}${nav}${city?book():connect}${menu}</div>
-    ${city && section==='home' && view!=='milan'?`<a class="strip" href="${url('visit')}">${icon('gift')}${discount}</a>`:''}`;
+    ${routeCity && section==='home' && view!=='milan'?`<a class="strip" href="${url('visit')}">${icon('gift')}${discount}</a>`:''}`;
 }
 function footer() {
   return `<footer class="wrap">
@@ -73,17 +88,17 @@ function cityPage(c) {
   const target = url(section,c);
   return target === url(section,null) ? url('home',c) : target;
 }
-function choices() {
-  return cities.map(c=>`<a href="${cityPage(c)}" data-id="${c.slug}" ${city===c?'aria-current="page"':''}>${cityImage(c)}${c.name}${city===c?icon('check'):''}</a>`).join('');
+function choices(booking=false) {
+  return cities.map(c=>`<a href="${booking ? url('home',c)+'#book-reset' : cityPage(c)}"  data-id="${c.slug}" ${city===c?'aria-current="page"':''}>${cityImage(c)}${c.name}${city===c?icon('check'):''}</a>`).join('');
 }
 function destinations() {
   const cards = cities.map(c=>`<a class="destination" href="${url('home',c)}">
     ${cityImage(c)}
-    <div><h3>${c.name}</h3><p>${c.address.replace(/^г\. [^,]+, /,'')}</p>${view==='therapie'?'<p>Ноги полностью · '+price(c.prices[2])+'</p>':''}</div>
+    <div><h3>${c.name}</h3><p>${c.address.replace(/^г\. [^,]+, /,'')}</p></div>
     </a>`).join('');
   return `<section id="cities" class="wrap ${view==='therapie'?'gallery':'pad'}">
-    <div class="kicker">Адреса и цены</div><h2>Студии LaserMax</h2>
-    ${view==='therapie'?'<p class="branch-note">Ежедневно с 09:00 до 21:00. Для сравнения указана цена одного сеанса без скидки.</p>':''}
+    <div class="kicker">Выберите город</div><h2>Студии LaserMax</h2>
+    ${view==='therapie'?'<p class="branch-note">Ежедневно с 09:00 до 21:00.</p>':''}
     <div class="grid">${cards}</div>
   </section>`;
 }
@@ -129,18 +144,41 @@ function guides() {
     <div class="tiles">${cards.map(([key,img,label])=>`<a href="${url(key)}"><img loading="lazy" alt="" src="assets/${img}.webp"><span>${label}</span></a>`).join('')}</div>
   </section>`;
 }
+function teamCarousel() {
+  // Show the first specialist from each branch before repeating a city.
+  const members = cities.flatMap(c=>c.team.map((person,order)=>({c,person,order})))
+    .sort((a,b)=>a.order-b.order);
+  const cards = members.map(({c,person:p})=>`<a class="member" href="${url('team',c)}">
+      <figure><img loading="lazy" src="${p.img}" alt="">
+      <figcaption><strong>${p.name}</strong><small>Стаж ${p.exp}</small>
+      <span>Студия ${c.in_city}</span></figcaption></figure></a>`).join('');
+  return `<section class="wrap pad people team-showcase" id="specialists" aria-labelledby="team-title" aria-roledescription="Карусель">
+    <div><h2 id="team-title">Специалисты студий</h2>
+      <p>При записи можно указать имя специалиста. Нажмите на фото, чтобы посмотреть команду студии.</p>
+      <div class="actions">${routeLink('team','Все специалисты','btn')}${routeLink('reviews','Отзывы','link')}</div>
+    </div>
+    <div class="team-gallery">
+      <div id="team-list" tabindex="0" role="group" aria-label="Специалисты по городам">${cards}</div>
+      <div class="team-controls" hidden>
+        <button type="button" aria-controls="team-list" disabled>Назад</button>
+        <span role="status" aria-atomic="true"></span>
+        <button type="button" aria-controls="team-list">Далее</button>
+      </div>
+    </div></section>`;
+}
 function people() {
+  if(view==='therapie') return teamCarousel();
   const members = cities.slice(0,3).map(c=>`<figure>
-    <img loading="lazy" src="${c.staffPhoto}" alt="${c.staffName}, специалист LaserMax">
-    <figcaption>${c.staffName}<small>Студия ${c.in_city}</small></figcaption>
+    <a href="${url('team',c)}"><img loading="lazy" src="${c.staffPhoto}" alt="${c.staffName}, специалист LaserMax"></a>
+    <figcaption>${c.staffName}<small>Стаж ${c.team[0].exp}</small><small>Студия ${c.in_city}</small></figcaption>
   </figure>`).join('');
   return `<section class="wrap pad people"><div><h2>Специалисты студий</h2>
     <p>Узнайте, кто проводит процедуры в вашем городе. При записи можно указать имя специалиста.</p>
     <div class="actions">${routeLink('team','Все специалисты','btn')}${routeLink('reviews','Отзывы','link')}</div></div>${members}</section>`;
 }
 function fields() {
-  return `<label>Город<select name="city">${cities.map(c => `<option value="${c.slug}" ${c===city?'selected':''}>${c.name}</option>`).join('')}</select>${icon('down')}</label>
-    <label>Зона или комплекс<select name="service" required>${service?'':'<option disabled selected value="">Выберите услугу</option>'}${['Зоны','Комплексы'].map(g => `<optgroup label="${g}">${city.prices.map((s,i)=>s.group===g?`<option value="${i}" ${s===service?'selected':''}>${s.name}</option>`:'').join('')}</optgroup>`).join('')}</select>${icon('down')}</label>`;
+  return `<label>Город<select name="city" autocomplete="off">${cities.map(c => `<option value="${c.slug}" ${c===city?'selected':''}>${c.name}</option>`).join('')}</select>${icon('down')}</label>
+    <label>Зона или комплекс<select name="service" autocomplete="off" required>${service?'':'<option disabled selected value="">Выберите услугу</option>'}${['Зоны','Комплексы'].map(g => `<optgroup label="${g}">${city.prices.map((s,i)=>s.group===g?`<option value="${i}" ${s===service?'selected':''}>${s.name}</option>`:'').join('')}</optgroup>`).join('')}</select>${icon('down')}</label>`;
 }
 function form(modal=false) {
   let telegram = city.telegram;
@@ -169,7 +207,7 @@ function hero() {
   if (view==='milan') return `<section class="hero">
     <div class="model"></div><div class="offer">
     <div class="kicker">Студия LaserMax</div>
-    ${title}<p>${condition}</p>
+    ${title}<a class="mobile-offer" href="${url('visit')}">${discount}</a><p>${condition}</p>
     <div class="actions">${book()}${pricesLink()}</div></div>
     </section>
     <div class="facts wrap"><button data-action="cities">${icon('pin')}${cities.length} городов</button><a href="${url('visit')}">${icon('gift')}${discount}</a><a href="${url('contacts')}">${icon('clock')}${city.hours}</a></div>`;
@@ -265,7 +303,7 @@ function cityHome() {
   </section>`;
   const intro = hero();
   if(view==='therapie') return intro+tariffs()+pages+visit()+guides()+locationBlock()+faq();
-  if(view==='milan') return intro+visit()+tariffs()+pages+locationBlock()+faq();
+  if(view==='milan') return intro+tariffs()+visit()+pages+locationBlock()+faq();
   return intro+tariffs()+pages+locationBlock()+visit()+faq();
 }
 function dock() {
@@ -281,17 +319,18 @@ if(window.STATIC_BUILD) return;
 const app = document.querySelector('#app');
 const dialog = document.querySelector('dialog');
 document.body.classList.add(view,section==='home'?'home':'inner');
-document.body.classList.toggle('network',!city);
+document.body.classList.toggle('network',!routeCity);
 
 function popup(mode) {
-  if(!city && mode==='book') mode='cities';
+  const chooseForBooking=!city && mode==='book';
+  if(chooseForBooking) mode='cities';
   const content = {
     book: () => form(true),
     menu: () => `<h2 id="dialog-title">Меню</h2>
       <div class="menu-tools">${pick()}${city?call():connect}</div>
       ${sitemap()}${city?book():''}`,
     connect: () => `<h2 id="dialog-title">Связаться со студией</h2>${contactGroups()}`,
-    cities: () => `<h2 id="dialog-title">Выберите город</h2>${choices()}`
+    cities: () => `<h2 id="dialog-title">Выберите город</h2>${choices(chooseForBooking)}`
   };
   dialog.className = mode;
   dialog.innerHTML = `<button class="close" data-action="close" aria-label="Закрыть">${icon('close')}</button>${content[mode]()}`;
@@ -299,7 +338,7 @@ function popup(mode) {
   else dialog.querySelector('.close').focus({preventScroll:true});
   dialog.scrollTop = 0;
 }
-function changeCity(slug) {
+function changeCity(slug,inline) {
   const target = cities.find(c=>c.slug===slug);
   if(!target || target===city) return;
   // A fragment keeps the choice out of server logs. Only known IDs are read back.
@@ -307,11 +346,13 @@ function changeCity(slug) {
   const index = from?.prices.findIndex(s=>s.name===(service?.name || unavailableName));
   const mode = service ? 'keep' : 'reset';
   const hash = from && index>=0 ? `#book-${mode}-${from.slug}-${index}` : '#book-reset';
-  location.assign(new URL(url(section,target)+hash,document.baseURI));
+  for(const select of document.querySelectorAll('.booking [name=city]'))select.value=city.slug;
+  const dest=routeCity ? url(section,target) : url('home',target);
+  location.assign(new URL(dest+(inline?hash.replace('#book-','#inline-'):hash),document.baseURI));
 }
 function restoreBooking() {
   if(!city) return false;
-  const match = /^#book-(keep|reset)(?:-([a-z]+)-(\d+))?$/.exec(location.hash);
+  const match = /^#(?:book|inline)-(keep|reset)(?:-([a-z]+)-(\d+))?$/.exec(location.hash);
   if(!match) return false;
   const from = cities.find(c=>c.slug===match[2]);
   unavailableName = from?.prices[Number(match[3])]?.name;
@@ -356,7 +397,7 @@ document.addEventListener('click',event=>{
 document.addEventListener('change',event=>{
   const {name,value}=event.target;
   if(!city) return;
-  if(name==='city') return changeCity(value);
+  if(name==='city') return changeCity(value,!!event.target.closest('.hero'));
   if(name!=='service' || !city.prices[Number(value)]) return;
   service=city.prices[Number(value)];
   refreshBooking();
@@ -364,11 +405,101 @@ document.addEventListener('change',event=>{
   (dialog.open?dialog:app).querySelector('select[name="service"]')?.focus({preventScroll:true});
 });
 if (!app.querySelector('main')) app.innerHTML = window.renderSite();
+function personalizeNetworkPage(){
+  if (!city || routeCity) return;
+  app.querySelector('header').innerHTML=header();
+  app.querySelector('footer').outerHTML=footer();
+  if(view==='laserum') app.querySelector('.dock').outerHTML=dock();
+  // Keep network directories, global navigation and search canonical URLs intact.
+  const branchLinks=new Map(['prices','contacts','services','reviews','team'].map(k=>[url(k,null),k]));
+  for(const a of app.querySelectorAll('main .reading-panel a,main .in-actions a,main .page-intro a,main .actions a,main .spread a,main #faq a,main .answers a')){
+    const key=branchLinks.get(a.getAttribute('href'));
+    if(!key)continue;
+    a.setAttribute('href',url(key,city));
+    const labels={'Адреса и телефоны':'Контакты '+city.in_city,'Цены по городам':'Цены '+city.in_city,'Контакты студий':'Контакты '+city.in_city,'Выбрать студию':'Студия '+city.in_city,'Все специалисты':'Специалисты '+city.in_city};
+    if(Object.hasOwn(labels,a.textContent))a.textContent=labels[a.textContent];
+  }
+  if(section==='visit'){
+    const paragraph=app.querySelector('.prose p');
+    if(paragraph)paragraph.textContent=paragraph.textContent.replace('Выберите студию и зону.', 'Выберите зону в прайсе студии '+city.in_city+'.');
+    const actions=app.querySelector('.prose + .in-actions');
+    if(actions)actions.insertAdjacentHTML('beforeend',book());
+  }
+}
+personalizeNetworkPage();
+window.addEventListener('pageshow',e=>{
+  // Browser history may restore select values after pageshow (including a full load).
+  requestAnimationFrame(()=>{
+    for(const panel of document.querySelectorAll('.booking')){
+      panel.querySelector('[name=city]').value=city.slug;
+      panel.querySelector('[name=service]').value=service ? String(city.prices.indexOf(service)) : '';
+    }
+  });
+  if (!e.persisted) return;
+  if (!routeCity && city!==lastBranch()) {location.reload();return;}
+  rememberBranch(routeCity);
+  refreshBooking();
+  if(dialog.open && dialog.classList.contains('book')) popup('book');
+});
+function initMobileDock(){
+  const cta=app.querySelector('.page-intro [data-action="book"]');
+  const dock=app.querySelector('.dock');
+  if(!cta || !dock || !('IntersectionObserver' in window))return;
+  new IntersectionObserver(([entry])=>{
+    dock.classList.toggle('waiting',entry.boundingClientRect.bottom>0);
+  }).observe(cta);
+}
+initMobileDock();
+function initTeamCarousel() {
+  const track = document.getElementById('team-list');
+  if (!track) return;
+  const controls = track.nextElementSibling;
+  const [back, forward] = controls.querySelectorAll('button');
+  const status = controls.querySelector('[role="status"]');
+  const items = [...track.children];
+  if(items.length<2)return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  function measure() {
+    const step = items[1].offsetLeft - items[0].offsetLeft;
+    const visible = Math.max(1, Math.round(track.clientWidth / step));
+    const last = Math.max(0,items.length - visible);
+    const start = Math.max(0,Math.min(last,Math.round(track.scrollLeft/step)));
+    return {step,visible,last,start};
+  }
+  function update() {
+    const {start,visible,last} = measure();
+    controls.hidden = !last;
+    back.disabled = start===0;
+    forward.disabled = start===last;
+    items.forEach((item,i)=>item.classList.toggle('in-view',i>=start&&i<start+visible));
+    const label = (visible===1 ? String(start+1) : (start+1)+'–'+(start+visible))+' из '+items.length;
+    if(status.textContent!==label) status.textContent=label;
+  }
+  function move(direction) {
+    const {step,visible,last,start} = measure();
+    const dest = Math.max(0,Math.min(last,start+direction*visible));
+    track.scrollTo({left: dest===last ? track.scrollWidth : dest*step,behavior:motion.matches?'instant':'smooth'});
+  }
+  back.onclick = ()=>move(-1);
+  forward.onclick = ()=>move(1);
+  track.addEventListener('scroll',update,{passive:true});
+  track.addEventListener('keydown',e=>{
+    if(e.target!==track || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    move(e.key==='ArrowLeft'?-1:1);
+  });
+  new ResizeObserver(update).observe(track);
+  update();
+}
+initTeamCarousel();
 function resumeBooking() {
   if(!restoreBooking()) return;
+  const inline=location.hash.startsWith('#inline-');
   history.replaceState(history.state, '', location.href.split('#')[0]);
   refreshBooking();
-  popup('book');
+  const panel=app.querySelector('.hero .booking');
+  if(inline && panel?.offsetWidth)panel.scrollIntoView({block:'nearest'});
+  else popup('book');
 }
 const oldTarget={price:'prices',staff:'location',centre:'location',start:'top',benefit:'visit','benefits-laser':'visit',service:'prices','more-detailed':'visit'}[location.hash.slice(1)];
 if(section==='home'&&typeof oldTarget==='string')document.getElementById(oldTarget)?.scrollIntoView();

@@ -129,7 +129,15 @@
 @media(max-width:650px){.parts{gap:6px;font-size:12px}.parts a{padding:8px 12px}.salon-bar{margin-top:-20px;font-size:15px}.inside .salon-bar .telink{font-size:17px;margin-block:0}.quick-zone{font-size:14px;padding:16px}}
 
 .therapie.network .branch-note{max-width:64ch;color:var(--beige);margin:14px 0 28px;font-size:16px}
-.therapie.network .destination p+p{color:white;font-weight:530;margin-top:6px;font-size:13px}
 .therapie.network .people{background:#fbf6f1}
 .therapie .local-end small{color:#f2e3d8}
 .inside .article-copy,.inside .spot,.inside .local-end,.inside h2{overflow-wrap:anywhere}
+.inside img[src$="/girls.webp"],.home img[src$="/girls.webp"]{object-position:50% 8%}
+@media(min-width:651px){
+  .inside .staff-pics:has(figure:only-child){grid-template-columns:1fr}
+  .inside .staff-pics figure:only-child{display:flex;align-items:center;gap:clamp(28px,5vw,72px)}
+  .inside .staff-pics figure:only-child img{width:clamp(230px,32%,372px)}
+  .inside .staff-pics figure:only-child figcaption{text-align:left}
+  .inside .staff-pics figure:only-child h3{font-size:30px}
+  .inside .staff-pics figure:only-child small{font-size:16px;margin-bottom:22px}
+}

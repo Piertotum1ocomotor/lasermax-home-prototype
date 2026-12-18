@@ -562,3 +562,69 @@ footer .pick:hover{color:var(--beige)}
   .laserum.home .intro .deal,.laserum.home .intro p:first-of-type{margin-top:14px;padding-top:14px}
   .laserum.home .hero .actions{margin-top:16px}
 }
+
+/* First design: city headline and network team */
+.therapie.home:not(.network) .hero h1{max-width:none;font-size:min(5.15vw,96px);white-space:nowrap;line-height:1.16}
+.therapie.home:not(.network) .hero h1 span{font:inherit;letter-spacing:inherit;margin-top:0}
+.therapie.network .team-showcase{grid-template-columns:minmax(0,1.35fr) minmax(0,3.24fr);gap:3vw}
+.team-gallery{min-width:0}
+#team-list{--gap:clamp(16px,2vw,36px);display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * var(--gap))/3);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain}
+#team-list::-webkit-scrollbar{display:none}
+#team-list .member{scroll-snap-align:start;display:block;min-width:0}
+#team-list .member:focus-visible{outline-offset:-3px}
+#team-list img{width:100%;height:auto;aspect-ratio:4/5;object-position:center 30%}
+#team-list figcaption{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;font-size:clamp(17px,1.25vw,22px)}
+#team-list strong{font-weight:600}
+#team-list small{color:#942521;font-size:13px;font-weight:550}
+#team-list span{width:100%;font-size:14px;color:#59545a;font-weight:450}
+.team-controls:not([hidden]){display:flex;align-items:center;gap:20px;margin-top:24px}
+.team-controls span{font-variant-numeric:tabular-nums;font-size:14px;font-weight:500}
+.team-controls button{border:1px solid var(--ink);font-size:14px;font-weight:550;border-radius:30px;min-height:44px;padding:8px 24px}
+.team-controls button:disabled{cursor:default;color:#716b67;border-color:#d6cdc6}
+@media(hover:hover){.team-controls button:enabled:hover{background:var(--ink);color:white}}
+@media(max-width:1120px){
+  .therapie.network .team-showcase{grid-template-columns:minmax(0,1fr);gap:16px}
+  .team-showcase .team-gallery{margin:0}
+  #team-list img{aspect-ratio:1/1.08}
+}
+@media(max-width:740px){
+  .therapie.home:not(.network) .hero h1{font-size:min(10vw,58px);white-space:normal}
+  .therapie.home:not(.network) .hero h1 span{white-space:nowrap}
+  #team-list{grid-auto-columns:calc((100% - var(--gap))/2)}
+  .team-controls:not([hidden]){justify-content:space-between;gap:8px;margin-top:18px}
+  .team-controls button{padding-inline:18px}
+  .team-showcase .actions .btn{padding-inline:18px}
+}
+@media(max-width:530px){
+  #team-list{grid-auto-columns:84%;--gap:14px}
+  #team-list img{aspect-ratio:1/1.08}
+  #team-list figcaption{font-size:19px}
+  #team-list small{font-size:14px}
+  .therapie.network .team-showcase{gap:4px}
+  .team-showcase>div:first-child{margin:0}
+}
+@media(max-width:530px){
+  #team-list:has(.in-view) .member:not(.in-view) figcaption{opacity:0}
+}
+@media(max-width:960px){
+  .laserum.inner .dock.waiting{visibility:hidden;pointer-events:none}
+  .laserum.inner{scroll-padding-bottom:72px}
+  .laserum.inner :is(button,a){scroll-margin-bottom:72px}
+}
+.milan.network .people figure{align-self:start}
+.milan.network .people figcaption small:first-child{margin-top:4px;color:#942521}
+@media(max-width:740px){
+  .milan.network .people{grid-template-columns:minmax(0,1fr);gap:20px}
+  .milan.network .people>div{margin-bottom:0}
+  .milan.network .people figure{display:flex;align-items:center;gap:20px;border-top:1px solid var(--line);padding-top:20px}
+  .milan.network .people figure a{width:34%;max-width:152px}
+  .milan.network .people img{height:auto;aspect-ratio:1;border-radius:50%}
+  .milan.network .people figcaption{margin:0;font-size:18px}
+  .milan.network .people small{font-size:13px}
+  .milan.home:not(.network) .hero .offer{padding-bottom:22px}
+}
+.milan .mobile-offer{display:none}
+@media(max-width:740px){
+  .milan .mobile-offer{display:block;margin-top:18px;font-weight:650;font-size:15px;color:#a32823}
+  .milan .facts a:nth-child(2){display:none}
+}
