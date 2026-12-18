@@ -119,9 +119,9 @@ function network() {
     laserum: `<div class="intro">${copy}${actions}</div><div class="chooser"><h2>Ваш город</h2>${choices()}</div>`
   };
   const banner = `<section class="hero ${view==='milan'?'':'wrap'}">${content[view]}</section>`;
-  if (view==='laserum') return banner+networkCarousel()+destinations()+visit()+faq();
-  if (view==='milan') return banner+destinations()+catalog()+people()+faq();
-  return banner+destinations()+catalog()+visit()+people()+guides()+faq();
+  if (view==='laserum') return banner+whyBar()+networkCarousel()+whySection()+destinations()+visit()+faq();
+  if (view==='milan') return banner+whyBar()+destinations()+whySection()+catalog()+people()+faq();
+  return banner+whyBar()+destinations()+whySection()+catalog()+visit()+people()+guides()+faq();
 }
 function networkCarousel() {
   const pages = new Map([
@@ -195,11 +195,11 @@ function catalog() {
 }
 function guides() {
   const cards = [
-    ['equipment','device','Оборудование студий'],
     ['prepare','procedure','Подготовка к процедуре'],
-    ['results','laser','Фото до и после']
+    ['session','laser','Как проходит сеанс'],
+    ['care','choice','Уход за кожей']
   ];
-  return `<section class="wrap pad guides"><h2>Перед процедурой</h2>
+  return `<section class="wrap pad guides"><h2>До и после сеанса</h2>
     <div class="tiles">${cards.map(([key,img,label])=>`<a href="${url(key)}"><img loading="lazy" alt="" src="assets/${img}.webp"><span>${label}</span></a>`).join('')}</div>
   </section>`;
 }
@@ -376,24 +376,79 @@ function locationBlock() {
   const interior = `<img class="interior" src="${city.photo}" loading="lazy" alt="${city.photoAlt}">`;
   return `<section class="wrap pad" id="location">${view==='laserum'?contacts+interior+staff:interior+contacts+staff}</section>`;
 }
+function whyData() {
+  const vladimir = city?.slug==='vladimir';
+  const tip = !city || city.slug==='arhangelsk' ? 'Наконечник' : 'Сапфировый наконечник';
+  const headline = 'Почему выбирают лазерную эпиляцию';
+  const lead = 'Пигмент волоса поглощает свет лазера. Тепло воздействует на волосяной фолликул, и рост волос замедляется. Для заметного результата нужен курс процедур.';
+  const benefits = [
+    ['Реже бриться', 'Если после бритвы кожа краснеет или остаются порезы, более долгие перерывы между бритьём дают ей время восстановиться.'],
+    ['Не отращивать волосы', 'Перед воском или шугарингом волоски нужно отрастить. Перед лазером зону обычно бреют. Между сеансами тоже можно бриться.'],
+    ['Подойдёт ли мне лазер?', 'Лучше всего на лазер реагируют тёмные волосы. На очень светлых, рыжих и седых волосах эффект может быть слабым или отсутствовать.']
+  ];
+  const proofTitle = city ? 'Почему LaserMax '+city.in_city : 'Почему LaserMax';
+  const proof = vladimir ? [
+    ['Ваш специалист', 'Во Владимире принимает Ксения. Её стаж — 2 года. Перед сеансом она расскажет, как проходит процедура на выбранной зоне.'],
+    ['Настройки и ощущения', 'Для выбора мощности важны оттенок кожи и цвет волос. Обсудите с Ксенией, как охлаждают кожу и что вы почувствуете во время вспышки.'],
+    ['Без обязательной покупки курса', 'Начните с разового сеанса. Можно прийти и в выходные, студия открыта ежедневно с 09:00 до 21:00.']
+  ] : [
+    ['Как работает охлаждение', tip+' охлаждает кожу во время вспышки и помогает уменьшить жжение. Мощность подбираем под вашу кожу и волосы.'],
+    ['Подготовка специалистов', 'Специалисты с медицинским образованием проходят обучение на нашем лазере и каждый месяц подтверждают квалификацию.'],
+    ['Гигиена и обслуживание', 'Каждый месяц проводим техобслуживание лазера. Перед каждым сеансом обрабатываем оборудование антисептиком и используем одноразовые материалы.']
+  ];
+  const links = [routeLink('results','Фото до и после','link'),routeLink(vladimir?'team':'equipment',vladimir?'Ваш специалист':'Об аппарате','link'),routeLink('safety','Противопоказания','link')].join('');
+  return {headline,lead,benefits,proofTitle,proof,links,
+    image:vladimir?city.photo:'assets/device.webp',
+    alt:vladimir?city.photoAlt:'Аппарат для лазерной эпиляции в кабинете LaserMax'};
+}
+function whyBar() {
+  return `<div class="why-bar wrap">
+    <span>После курса волосы обычно становятся тоньше и растут реже</span>
+    <a class="link" href="${local('why-laser')}">Подойдёт ли мне лазер?</a>
+  </div>`;
+}
+function whySection() {
+  const {headline,lead,benefits,proofTitle,proof,image,alt,links} = whyData();
+  const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+  const intro = `<div class="why-intro"><h2 id="why-title">${escape(headline)}</h2><p>${escape(lead)}</p></div>`;
+  const photo = `<img class="why-photo" loading="lazy" src="${escape(image)}" alt="${escape(alt)}">`;
+  function points(items, kind) {
+    return `<ul class="why-points why-${kind}" role="list">${items.map(([title,copy],i)=>{
+      let marker = '';
+      if (view==='therapie' && kind==='benefits') marker = `<span aria-hidden="true">0${i+1}</span>`;
+      if (view==='laserum') marker = icon(kind==='benefits'?'star':'check');
+      return `<li>${marker}<div><h3>${escape(title)}</h3><p>${escape(copy)}</p></div></li>`;
+    }).join('')}</ul>`;
+  }
+  const reasons = points(benefits,'benefits');
+  const details = `<div class="why-details">
+    <h2>${escape(proofTitle)}</h2>
+    ${city?.slug==='vladimir'?'':'<p class="why-prologue">'+(city?'Консультация перед процедурой бесплатна. Можно начать с одной зоны без покупки абонемента.':'Первая студия открылась в Иванове в 2018 году. Сегодня в каждом из девяти городов можно начать с одного сеанса без покупки абонемента.')+'</p>'}
+    ${points(proof,'proof')}
+    <div class="why-skin"><h3>Безопасность во время сеанса</h3>
+    <p>Чтобы снизить риск ожога, заранее расскажите специалисту о загаре и лекарствах. Во время вспышек нужны защитные очки. Если чувствуете сильное жжение, сразу попросите сделать паузу.</p></div>
+    <div class="why-links">${links}</div>
+  </div>`;
+  let content;
+  if (view==='therapie') content = `${intro}${reasons}<div class="why-feature">${photo}${details}</div>`;
+  if (view==='milan') content = `<div>${intro}${photo}</div><div>${reasons}${details}</div>`;
+  if (view==='laserum') content = `<div class="why-feature">${intro}${photo}</div>${reasons}${details}`;
+  return `<section id="why-laser" class="why-laser wrap pad" aria-labelledby="why-title">${content}</section>`;
+}
+
 function faq() {
   const questions = [
-    ['Как узнать стоимость первого визита?',`В разделе <a href="${url('prices')}">«Цены»</a> указана стоимость одного сеанса без скидки. ${discount}. Итоговую сумму уточните в студии до визита.`],
-    ['Что делать, если процедура не понравится?',`Сообщите об этом специалисту. ${condition}.`],
-    ['Можно ли выбрать специалиста?',`При записи укажите имя специалиста в сообщении или назовите его администратору по телефону. Согласуйте свободное время со студией.`],
-    ['Как подтвердить запись?','Выберите город и услугу, проверьте адрес студии. Откройте Telegram, отправьте сообщение и дождитесь ответа студии. Время можно согласовать и по телефону.'],
+    ['Больно ли делать лазерную эпиляцию?', 'Во время вспышки можно почувствовать тепло или короткий щелчок, как от резинки. Ощущения зависят от зоны и чувствительности кожи. Если больно, сразу скажите специалисту и попросите сделать паузу. '+routeLink('pain','Об ощущениях','link')],
+    ['Безопасна ли процедура для кожи?', 'Чтобы снизить риск ожога, специалисту важно знать о загаре, лекарствах и реакции кожи на прошлые сеансы. Во время процедуры нужны защитные очки. После сеанса возможны кратковременное покраснение и отёк. При появлении волдырей обратитесь к врачу. '+routeLink('skin','О реакции кожи','link')],
+    ['Когда стоит отложить сеанс?', 'Если кожа обгорела на солнце или в зоне обработки есть воспаление, отложите процедуру и проконсультируйтесь с врачом. О недавнем загаре сообщите до записи. '+routeLink('safety','Противопоказания','link')],
+    ['Когда я увижу результат и зачем нужен курс?', 'Обработанные волосы выпадают постепенно, в течение нескольких дней или недель. Лазер лучше действует на волосы в фазе роста. Они растут не одновременно, поэтому нужны повторные сеансы. Позже могут понадобиться поддерживающие процедуры. '+routeLink('result','Как меняется рост волос','link')],
+    ['Можно ли вернуться к делам сразу после сеанса?', 'Обычно да. Открытые участки кожи важно защищать от солнца. Если кожа покраснела, не трите её и отложите скрабы до восстановления. '+routeLink('care','Уход после процедуры','link')],
+    ['Нужно ли сразу покупать курс?', 'Можно начать с одной зоны и оплатить только один сеанс. '+discount+'. '+condition+'. '+routeLink('visit','Условия первого визита','link')],
+    ['Как подтвердить запись?',city?'Выберите услугу и отправьте сообщение в Telegram или позвоните в студию. Администратор подтвердит время визита.':'Выберите студию и услугу. Отправьте сообщение в Telegram или позвоните в студию. Администратор подтвердит время визита.'],
     ['Как перенести визит?',city?`Свяжитесь со студией по телефону ${call()} и согласуйте другую дату.`:`Выберите <a href="${url('contacts')}">контакты студии</a> в своём городе и согласуйте другую дату.`]
   ];
-  if(!city){
-    questions.splice(2,0,
-      ['Нужно ли сразу покупать курс?', 'Можно записаться на один сеанс и оценить ощущения. Перед покупкой абонемента уточните его срок, правила переноса и заморозки.'],
-      ['Какие ощущения бывают во время сеанса?', 'Возможны тепло и покалывание. Чувствительность зависит от зоны. Сообщайте специалисту о дискомфорте. '+routeLink('pain','Подробнее об ощущениях','link')],
-      ['Когда стоит отложить визит?', 'Заранее обсудите с врачом состояние кожи, загар и лекарства, которые принимаете. '+routeLink('safety','Противопоказания','link')],
-      ['Когда будет виден результат?', 'Изменения проявляются постепенно. На результат влияют цвет волос, участок тела и интервалы между сеансами. '+routeLink('result','Этапы курса','link')])
-  }
-  if (city && city.slug !== 'vladimir') {
-    questions.splice(1,0,['Сколько стоит консультация?', 'Перед процедурой специалист проводит бесплатную консультацию.']);
-  }
+  if(city && city.slug!=='vladimir') questions.splice(5,0,['Сколько стоит консультация?', 'Перед процедурой специалист проводит бесплатную консультацию.']);
+  if(!city || city.team.length>1) questions.splice(-2,0,['Можно ли выбрать специалиста?', 'Назовите имя специалиста при записи. Администратор предложит свободное время. '+routeLink('team','Специалисты','link')]);
   return `<section class="wrap pad" id="faq"><h2>Вопросы и ответы</h2><div>${questions.map(([q,a])=>`<details><summary>${q}<span>${icon('plus')}${icon('minus')}</span></summary><p>${a}</p></details>`).join('')}${routeLink('faq','Все вопросы','link')}</div></section>`;
 }
 function cityHome() {
@@ -403,11 +458,11 @@ function cityHome() {
       ${routeLink('belly','Живот','link')}${routeLink('legs','Ноги','link')}
       ${routeLink('face','Лицо','link')}${routeLink('underarms','Подмышки','link')}${routeLink('services','Все зоны и комплексы','link')}</div>
   </section>`;
-  const intro = hero();
+  const intro = hero()+whyBar();
   const localReviews=reviewGallery(city,true);
-  if(view==='therapie') return intro+tariffs()+pages+visit()+guides()+locationBlock()+localReviews+faq();
-  if(view==='milan') return intro+tariffs()+visit()+pages+locationBlock()+localReviews+faq();
-  return intro+tariffs()+pages+locationBlock()+localReviews+visit()+faq();
+  if(view==='therapie') return intro+tariffs()+pages+whySection()+visit()+guides()+locationBlock()+localReviews+faq();
+  if(view==='milan') return intro+tariffs()+whySection()+visit()+pages+locationBlock()+localReviews+faq();
+  return intro+tariffs()+pages+whySection()+locationBlock()+localReviews+visit()+faq();
 }
 function dock() {
   if(view!=='laserum') return '';
@@ -645,7 +700,7 @@ function resumeBooking() {
   if(inline && panel?.offsetWidth)panel.scrollIntoView({block:'nearest'});
   else popup('book');
 }
-const oldTarget={price:'prices',staff:'location',centre:'location',start:'top',benefit:'visit','benefits-laser':'visit',service:'prices','more-detailed':'visit'}[location.hash.slice(1)];
+const oldTarget={price:'prices',staff:'location',centre:'location',start:'top',benefit:'visit','benefits-laser':'why-laser',service:'prices','more-detailed':'visit'}[location.hash.slice(1)];
 if(section==='home'&&typeof oldTarget==='string')document.getElementById(oldTarget)?.scrollIntoView();
 resumeBooking();
 window.addEventListener('hashchange', resumeBooking);

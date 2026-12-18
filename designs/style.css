@@ -628,3 +628,85 @@ footer .pick:hover{color:var(--beige)}
   .milan .mobile-offer{display:block;margin-top:18px;font-weight:650;font-size:15px;color:#a32823}
   .milan .facts a:nth-child(2){display:none}
 }
+
+/* Почему лазер и LaserMax */
+.why-bar{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;padding-block:12px;background:var(--milk);color:var(--ink);font-size:clamp(15px,1.2vw,20px);font-weight:550;text-wrap:balance}
+.why-bar .link{flex:none}
+.why-bar .link,.why-links .link{color:var(--red);min-height:38px}
+.why-bar .link:hover,.why-links .link:hover{color:var(--ink)}
+.why-laser{overflow-wrap:anywhere}
+.why-intro p{margin-top:18px;max-width:55ch}
+.why-photo{aspect-ratio:3/2;object-position:25% center}
+.why-points{padding:0;margin:0;list-style:none}
+.why-laser .why-points li{gap:14px;padding:16px 0 0;border-color:var(--line)}
+.why-points li+li{margin-top:16px}
+.why-points h3{font-size:clamp(17px,1.35vw,22px);line-height:1.3;text-wrap:balance}
+.why-points p{font-size:clamp(15px,1.1vw,18px);max-width:62ch}
+.why-details h2{font-size:clamp(26px,2.5vw,44px);margin-bottom:22px}
+.why-links{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 24px;margin-top:22px}
+
+/* Thérapie */
+.therapie .why-bar span{font:400 clamp(16px,1.4vw,24px)/1.45 var(--serif)}
+.therapie .why-intro,.therapie .why-feature{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.therapie .why-intro p{margin:0}
+.therapie .why-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw;margin:clamp(32px,3.5vw,64px) 0 clamp(40px,5vw,80px)}
+.therapie .why-benefits li{display:block;margin:0}
+.therapie .why-benefits span{display:block;flex:none;white-space:nowrap;color:var(--red);margin-bottom:12px}
+.therapie .why-photo{aspect-ratio:1.18}
+.therapie .why-proof li:first-child{padding:0;border:0}
+
+/* Milan */
+.milan .why-bar{background:var(--ink);color:white}
+.milan .why-bar .link{color:var(--beige)}
+.milan .why-bar .link:hover{color:white}
+.milan .why-laser{display:grid;grid-template-columns:4fr 5fr;gap:6vw;background:#faf6f1}
+.milan .why-photo{margin-top:32px;aspect-ratio:1.08}
+.milan .why-details{margin-top:40px}
+.milan .why-details h2{color:var(--red)}
+
+/* Láserum */
+.laserum .why-bar{justify-content:center}
+.laserum .why-laser{border-bottom:1px solid var(--line)}
+.laserum .why-feature{display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:4vw;margin-bottom:28px}
+.laserum .why-photo{border-radius:var(--radius);aspect-ratio:2}
+.laserum .why-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.laserum .why-points li{display:block;margin:0;padding:clamp(16px,1.6vw,28px);border:0;border-radius:var(--radius);background:#f7f5f3}
+.laserum .why-points svg{color:var(--red);margin-bottom:12px;width:24px;height:24px}
+.laserum .why-details{margin-top:32px}
+.laserum .why-proof li{background:var(--milk)}
+
+@media(min-width:961px) and (max-width:1120px){
+  .laserum .why-laser{padding-right:88px}
+}
+@media(max-width:960px){
+  .milan .why-laser{gap:4vw}
+  .therapie .why-feature{grid-template-columns:2fr 3fr}
+  .laserum .why-feature{grid-template-columns:3fr 2fr}
+  .laserum .why-photo{aspect-ratio:1.35}
+}
+@media(max-width:740px){
+  .why-bar{flex-direction:column;justify-content:center;text-align:center;padding:16px var(--gutter) 10px;gap:2px}
+  .why-bar .link,.why-links .link{min-height:42px}
+  .why-links{gap:4px 18px}
+  .why-links .link{scroll-margin-bottom:80px}
+  .therapie .why-intro,.therapie .why-benefits,.therapie .why-feature,.milan .why-laser,.laserum .why-feature,.laserum .why-points{grid-template-columns:1fr;gap:20px}
+  .why-laser .why-photo{aspect-ratio:1.6}
+  .therapie .why-benefits li{display:flex}
+  .therapie .why-benefits span{font-size:24px}
+  .therapie .why-feature{gap:28px}
+  .milan .why-photo{margin-top:22px}
+  .laserum .why-laser h2{font-size:clamp(26px,7vw,36px)}
+  .laserum .why-points{gap:10px}
+  .laserum .why-points li{display:flex;gap:10px}
+  .laserum .why-points svg{width:20px;height:20px;margin:1px 0 0}
+}
+
+.why-skin{margin-top:24px;border-left:3px solid var(--red);padding-left:18px;max-width:74ch}
+.why-skin h3{font-size:clamp(17px,1.35vw,22px);line-height:1.3}
+.why-skin p{font-size:clamp(15px,1.1vw,18px)}
+.laserum .why-skin{max-width:92ch}
+.home #faq details p a.link{margin-top:0}
+.therapie .why-benefits span{white-space:nowrap;flex:0 0 1.5em;line-height:1.15}
+.why-skin p{max-width:inherit}
+.why-laser .why-prologue{margin:-8px 0 20px;max-width:60ch;font-size:clamp(15px,1.1vw,18px)}
+.why-bar a.link{align-items:center}
