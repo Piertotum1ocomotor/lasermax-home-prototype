@@ -705,7 +705,7 @@ footer .pick:hover{color:var(--beige)}
 .why-skin h3{font-size:clamp(17px,1.35vw,22px);line-height:1.3}
 .why-skin p{font-size:clamp(15px,1.1vw,18px)}
 .laserum .why-skin{max-width:92ch}
-.home #faq details p a.link{margin-top:0}
+.home #faq details p a.link{margin-top:0;border-bottom:0}
 .therapie .why-benefits span{white-space:nowrap;flex:0 0 1.5em;line-height:1.15}
 .why-skin p{max-width:inherit}
 .why-laser .why-prologue{margin:-8px 0 20px;max-width:60ch;font-size:clamp(15px,1.1vw,18px)}
